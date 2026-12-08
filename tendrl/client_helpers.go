@@ -51,7 +51,7 @@ func (c *Client) PublishSensorData(sensorData interface{}, tags []string) error 
 func (c *Client) PublishCrossAccount(data interface{}, destination string, tags []string) error {
 	c.debugLog("Publishing cross-account message (destination=%s, tags=%v)", destination, tags)
 	msg := Message{
-		MsgType:     "cmd", // Cross-account messages use "cmd" type
+		MsgType:     "publish", // the destination makes it cross-account; Contact rejects unknown types
 		Data:        data,
 		Destination: destination,
 		Timestamp:   time.Now().UTC().Format(time.RFC3339Nano),

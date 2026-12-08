@@ -42,7 +42,7 @@ type Config struct {
 // Message represents a message to be sent to Tendrl
 // Matches Python SDK Message model format
 type Message struct {
-	MsgType     string          `json:"msg_type"`            // Message type: "publish", "heartbeat", "cmd", etc.
+	MsgType     string          `json:"msg_type"`            // Outbound: "publish", "heartbeat", "state_new", "state_update" or "client_cmd_resp"
 	Data        interface{}     `json:"data"`                // Message payload
 	Context     *MessageContext `json:"context,omitempty"`   // Optional context (tags, wait, etc.)
 	Destination string          `json:"dest,omitempty"`      // Destination entity for cross-account messaging
